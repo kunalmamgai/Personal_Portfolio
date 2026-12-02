@@ -1,64 +1,62 @@
-# Kunal Mamgai — Full-Stack Software Developer
+# Kunal Mamgai — Engineering Portfolio
 
-A clean, minimalist, editorial developer portfolio and technical journey showcase built with **React 19**, **Tailwind CSS v4**, **Three.js**, **Vite**, and **Framer Motion**.
+Production portfolio built with **React 18**, **Vite**, **TypeScript**, **Tailwind CSS** (CSS-variable theme tokens on an `8px` spacing scale), **Framer Motion**, **React Router**, and **Three.js** (`@react-three/fiber` + `@react-three/drei`).
 
-Designed with an artist-first, engineer-centric aesthetic: high-contrast human typography, deep matte neutral surfaces (`#0c0d10`), and an editorial project grid focused entirely on real software craft without generic AI template gimmicks.
+## Architecture Highlights
 
----
+- **Editorial Minimal Theme (Dark + Light):** CSS custom properties in [src/index.css](src/index.css) paired with Tailwind tokens in [tailwind.config.ts](tailwind.config.ts), synced with `prefers-color-scheme` and an explicit header toggle ([useTheme.ts](src/hooks/useTheme.ts)).
+- **Lazy 3D Hero with Graceful Fallback:** [HeroScene3D.tsx](src/components/sections/HeroScene3D.tsx) renders a single architectural wireframe + faceted prism centerpiece (`React.lazy` + `Suspense` + [ErrorBoundary.tsx](src/components/ui/ErrorBoundary.tsx)). Automatically falls back to [hero-fallback.svg](src/assets/hero-fallback.svg) on low-power devices, WebGL context failures, or `prefers-reduced-motion: reduce` ([useWebGLSupport.ts](src/hooks/useWebGLSupport.ts)).
+- **Typed Content Layer (`/src/data`):** Edit project case studies, hackathons, skills, bio copy, and social links without modifying UI components.
+- **Accessible & Responsive:** Semantic landmarks (`<header>`, `<nav>`, `<main>`, `<section>`, `<footer>`), skip-to-content link, modal focus trapping + `Escape` focus restoration ([Modal.tsx](src/components/ui/Modal.tsx)), WCAG AA contrast, and `jsx-a11y` lint enforcement.
 
-## ⚡ Featured Projects & Engineering Work
+## Folder Structure
 
-- **SURYA: Hybrid Renewable VPP & 3D Digital Twin** ([GitHub](https://github.com/kunalmamgai/Hybrid-Renewable-VPP)):
-  - CleanTech Virtual Power Plant platform featuring a live 3D digital twin of the VIT Bhopal campus with real-time solar/wind simulations, weather modeling, and power grid dispatch telemetry.
-- **Razorpay AI Payment Risk & Recovery Agent** ([GitHub](https://github.com/kunalmamgai/Razorpay-Buildathon)):
-  - Autonomous AI agent built for the Razorpay AI Buildathon that analyzes payment anomalies, explains risk in plain language, and enforces policy-gated decisions.
-- **AR-Chaelogist: AR/VR Cultural Heritage Platform** ([GitHub](https://github.com/kunalmamgai/INNOVIT-HACKATHON) | [Live Demo](https://heritage-and-culture-portal.vercel.app/)):
-  - National Finalist at the INNOVIT Hackathon (VIT Bhopal). 3D AR artifact inspections and virtual heritage walkthroughs with a FastAPI backend.
-- **HackMatrix: Smart AI E-Waste Recycling Hub** ([GitHub](https://github.com/kunalmamgai/HackMatrix_AI-Alchemists)):
-  - HackMatrix Hackathon project by Linpack Club providing AI-assisted e-waste classification and nearest recycling drop-off navigation.
-
----
-
-## 🎨 Design Philosophy & Principles
-
-- **Editorial Grid & Media Focus**: Projects presented with uncropped screenshots, detailed architecture breakdowns, and full-width gallery carousels.
-- **Deep Matte Neutral Theme (`#0c0d10`)**: Replaces synthetic neon gradients with rich charcoal surfaces and subtle zinc borders.
-- **Human Typography**: Crisp sans-serif hierarchy, subtle mono accents for metadata, and natural pacing.
-- **Interactive Tools**: Lightweight Command Palette (`⌘K`) and Retro CLI Terminal drawer (`whoami`, `journey`, `skills`, `projects`, `surya`, `razorpay`, `hackathon`, `contact`).
-
----
-
-## 🛠️ Tech Stack
-
-- **Frontend**: React 19, JavaScript (ES6+), Vite 8, Framer Motion
-- **3D & Graphics**: Three.js, Canvas API
-- **Styling**: Tailwind CSS v4, Glassmorphism tokens
-- **Backend & APIs**: Python, FastAPI, Node.js, RESTful APIs, MongoDB
-- **Languages**: C++, Python, JavaScript, HTML5/CSS3
-- **Tools & Cloud**: Git, GitHub, Vercel, Render, Postman
-
----
-
-## 💻 Local Development
-
-```bash
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
-
-# Build production bundle
-npm run build
-
-# Preview build locally
-npm run preview
+```text
+├── public/                 # Favicon, Open Graph PNG, robots.txt, sitemap.xml
+├── src/
+│   ├── assets/             # WebP + JPEG portrait, static hero fallback SVG
+│   ├── components/
+│   │   ├── ui/             # Reusable primitives (Button, Badge, Modal, ErrorBoundary, ThemeToggle)
+│   │   └── sections/       # Hero, HeroScene3D, Projects, ProjectDetailModal, Hackathons, Skills, About, Contact, Footer
+│   ├── data/               # Typed content files (site.ts, projects.ts, achievements.ts, skills.ts, about.ts)
+│   ├── hooks/              # useTheme, useReducedMotion, useWebGLSupport
+│   └── lib/                # cn helper and reduced-motion Framer Motion variants
+├── tailwind.config.ts      # Design tokens (colors, 8px spacing scale, fonts, radii)
+├── vercel.json             # SPA rewrites for React Router & immutable asset cache headers
+└── vite.config.ts          # Path alias + Rolldown vendor/Three.js bundle splitting
 ```
 
----
+## Remaining `TODO` Items Before Public Launch
 
-## 🔗 Connect with Kunal Mamgai
+All placeholder items are explicitly marked `TODO` in the data/static files:
 
-- **GitHub**: [github.com/kunalmamgai](https://github.com/kunalmamgai)
-- **LinkedIn**: [linkedin.com/in/kunal-mamgai-777k/](https://www.linkedin.com/in/kunal-mamgai-777k/)
-- **Email**: [kunalmamgai@gmail.com](mailto:kunalmamgai@gmail.com)
+1. **Resume PDF:** Place your compiled PDF at `public/resume.pdf` ([src/data/site.ts](src/data/site.ts)).
+2. **Tagline:** Customize `siteConfig.tagline` in [src/data/site.ts](src/data/site.ts) if desired.
+3. **Mobile Project & Skills:** Replace `todo-mobile-product` in [src/data/projects.ts](src/data/projects.ts) and confirm `Mobile` stack tags in [src/data/skills.ts](src/data/skills.ts).
+4. **Live Links & Verified Benchmarks:** Add hosted demo URLs and any verified metrics in [src/data/projects.ts](src/data/projects.ts) plus update `todo-hackathon-slot` in [src/data/achievements.ts](src/data/achievements.ts).
+5. **Production Domain:** Update canonical URLs in [index.html](index.html), [public/robots.txt](public/robots.txt), and [public/sitemap.xml](public/sitemap.xml) if using a custom domain instead of `kunalmamgai.vercel.app`.
+
+## Commands
+
+```bash
+npm install          # Install dependencies
+npm run dev          # Start local dev server
+npm run typecheck    # Strict TypeScript check
+npm run lint         # ESLint + react-hooks + jsx-a11y check
+npm run format       # Prettier formatting
+npm run format:check # Verify Prettier formatting
+npm run build        # Typecheck + Vite production build (dist/)
+npm run preview      # Preview production build locally
+```
+
+## Deploy (Vercel)
+
+[vercel.json](vercel.json) is preconfigured for Vite (`npm run build` -> `dist/`), React Router SPA rewrites (`/projects/:slug`), and long-lived asset caching:
+
+```bash
+vercel --prod
+```
+
+## Engineering Memory (Forge)
+
+This repository is linked via `.git/hooks/post-commit` to local **Forge** (`~/.forge/forge.db`), automatically recording new commits into the project engineering timeline.
