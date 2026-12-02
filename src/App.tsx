@@ -1,14 +1,28 @@
-import { useCallback } from 'react'
-import { Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { useCallback, useMemo } from 'react'
+import { Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { AboutSection } from '@/components/sections/AboutSection'
+import { ContactSection } from '@/components/sections/ContactSection'
 import { Footer } from '@/components/sections/Footer'
+import { HackathonsSection } from '@/components/sections/HackathonsSection'
+import { Hero } from '@/components/sections/Hero'
 import { Navbar } from '@/components/sections/Navbar'
-import { siteConfig } from '@/data/site'
+import { ProjectDetailModal } from '@/components/sections/ProjectDetailModal'
+import { ProjectsSection } from '@/components/sections/ProjectsSection'
+import { SkillsSection } from '@/components/sections/SkillsSection'
+import { projectsData } from '@/data/projects'
+import type { ProjectEntry } from '@/data/types'
 import { useTheme } from '@/hooks/useTheme'
 
-function PortfolioShell() {
+function PortfolioPage() {
   const { theme, toggleTheme } = useTheme()
   const navigate = useNavigate()
   const location = useLocation()
+  const { slug } = useParams<{ slug?: string }>()
+
+  const selectedProject = useMemo<ProjectEntry | null>(() => {
+    if (!slug) return null
+    return projectsData.find((project) => project.slug === slug) ?? null
+  }, [slug])
 
   const handleNavigateAnchor = useCallback(
     (href: string) => {
@@ -31,25 +45,33 @@ function PortfolioShell() {
     [location.pathname, navigate]
   )
 
+  const handleSelectProject = useCallback(
+    (project: ProjectEntry) => {
+      navigate(`/projects/${project.slug}`)
+    },
+    [navigate]
+  )
+
+  const handleCloseProject = useCallback(() => {
+    navigate('/')
+  }, [navigate])
+
   return (
     <div id="top" className="flex min-h-screen flex-col bg-bg text-text">
       <Navbar theme={theme} onToggleTheme={toggleTheme} onNavigateAnchor={handleNavigateAnchor} />
 
       <main id="main-content" className="flex-1">
-        <section className="mx-auto max-w-layout px-2 py-12 sm:px-3 lg:px-4">
-          <div className="rounded-lg border border-border bg-surface p-4">
-            <p className="font-mono text-xs uppercase tracking-widest text-accent">
-              Phase 1 Layout Shell
-            </p>
-            <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-text md:text-5xl">
-              {siteConfig.name}
-            </h1>
-            <p className="mt-2 max-w-reading text-base text-text-muted">{siteConfig.role}</p>
-          </div>
-        </section>
+        <Hero onNavigateAnchor={handleNavigateAnchor} />
+        <ProjectsSection onSelectProject={handleSelectProject} />
+        <HackathonsSection />
+        <SkillsSection />
+        <AboutSection />
+        <ContactSection />
       </main>
 
       <Footer />
+
+      <ProjectDetailModal project={selectedProject} onClose={handleCloseProject} />
     </div>
   )
 }
@@ -57,9 +79,9 @@ function PortfolioShell() {
 export function App() {
   return (
     <Routes>
-      <Route path="/" element={<PortfolioShell />} />
-      <Route path="/projects/:slug" element={<PortfolioShell />} />
-      <Route path="*" element={<PortfolioShell />} />
+      <Route path="/" element={<PortfolioPage />} />
+      <Route path="/projects/:slug" element={<PortfolioPage />} />
+      <Route path="*" element={<PortfolioPage />} />
     </Routes>
   )
 }
