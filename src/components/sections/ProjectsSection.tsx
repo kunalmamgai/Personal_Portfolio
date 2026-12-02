@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion'
 import { ArrowUpRight, FolderGit2, Layers } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Badge } from '@/components/ui/Badge'
@@ -5,7 +6,9 @@ import { Button } from '@/components/ui/Button'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { projectsData } from '@/data/projects'
 import type { ProjectCategory, ProjectEntry } from '@/data/types'
+import { useReducedMotionPreference } from '@/hooks/useReducedMotion'
 import { cn } from '@/lib/cn'
+import { DEFAULT_VIEWPORT, getRevealVariants, getStaggerContainerVariants } from '@/lib/motion'
 
 const CATEGORIES: ProjectCategory[] = ['All', 'Full-Stack', 'AI / Backend', 'Mobile']
 
@@ -15,6 +18,9 @@ interface ProjectsSectionProps {
 
 export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('All')
+  const reducedMotion = useReducedMotionPreference()
+  const itemVariants = getRevealVariants(reducedMotion)
+  const containerVariants = getStaggerContainerVariants(reducedMotion)
 
   const filteredProjects = useMemo(() => {
     if (activeCategory === 'All') {
@@ -67,10 +73,19 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
           </div>
         </div>
 
-        <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+        <motion.div
+          key={activeCategory}
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={DEFAULT_VIEWPORT}
+          className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3"
+        >
           {filteredProjects.map((project) => (
-            <article
+            <motion.article
               key={project.slug}
+              variants={itemVariants}
+              whileHover={reducedMotion ? undefined : { y: -2 }}
               className={cn(
                 'flex flex-col justify-between rounded-lg border bg-surface p-3 transition-colors duration-fast hover:border-accent',
                 project.isTodo ? 'border-dashed border-border' : 'border-border'
@@ -142,9 +157,9 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   ) : null}
                 </div>
               </div>
-            </article>
+            </motion.article>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   )

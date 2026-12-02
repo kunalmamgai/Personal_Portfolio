@@ -1,8 +1,15 @@
+import { motion } from 'framer-motion'
 import { Badge } from '@/components/ui/Badge'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { skillsData } from '@/data/skills'
+import { useReducedMotionPreference } from '@/hooks/useReducedMotion'
+import { DEFAULT_VIEWPORT, getRevealVariants, getStaggerContainerVariants } from '@/lib/motion'
 
 export function SkillsSection() {
+  const reducedMotion = useReducedMotionPreference()
+  const itemVariants = getRevealVariants(reducedMotion)
+  const containerVariants = getStaggerContainerVariants(reducedMotion)
+
   return (
     <section
       id="skills"
@@ -18,11 +25,19 @@ export function SkillsSection() {
           headingId="skills-heading"
         />
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={DEFAULT_VIEWPORT}
+          className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
+        >
           {skillsData.map((group) => (
-            <div
+            <motion.div
               key={group.id}
-              className="flex flex-col justify-between rounded-lg border border-border bg-surface p-3"
+              variants={itemVariants}
+              whileHover={reducedMotion ? undefined : { y: -2 }}
+              className="flex flex-col justify-between rounded-lg border border-border bg-surface p-3 transition-colors duration-fast hover:border-accent"
             >
               <div className="space-y-1">
                 <h3 className="font-display text-xl font-bold text-text">{group.title}</h3>
@@ -39,9 +54,9 @@ export function SkillsSection() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   )

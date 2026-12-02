@@ -61,7 +61,7 @@ function PortfolioPage() {
       <Navbar theme={theme} onToggleTheme={toggleTheme} onNavigateAnchor={handleNavigateAnchor} />
 
       <main id="main-content" className="flex-1">
-        <Hero onNavigateAnchor={handleNavigateAnchor} />
+        <Hero theme={theme} onNavigateAnchor={handleNavigateAnchor} />
         <ProjectsSection onSelectProject={handleSelectProject} />
         <HackathonsSection />
         <SkillsSection />

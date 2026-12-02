@@ -1,8 +1,11 @@
+import { motion } from 'framer-motion'
 import { Check, Copy, ExternalLink, Send } from 'lucide-react'
 import { type FormEvent, useState } from 'react'
 import { Button } from '@/components/ui/Button'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { siteConfig } from '@/data/site'
+import { useReducedMotionPreference } from '@/hooks/useReducedMotion'
+import { DEFAULT_VIEWPORT, getRevealVariants } from '@/lib/motion'
 
 interface FormErrors {
   name?: string
@@ -11,6 +14,8 @@ interface FormErrors {
 }
 
 export function ContactSection() {
+  const reducedMotion = useReducedMotionPreference()
+  const revealVariants = getRevealVariants(reducedMotion)
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [message, setMessage] = useState('')
@@ -70,7 +75,13 @@ export function ContactSection() {
           headingId="contact-heading"
         />
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <motion.div
+          variants={revealVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={DEFAULT_VIEWPORT}
+          className="grid grid-cols-1 gap-4 lg:grid-cols-12"
+        >
           <form
             noValidate
             onSubmit={handleSubmit}
@@ -205,7 +216,7 @@ export function ContactSection() {
               ))}
             </ul>
           </aside>
-        </div>
+        </motion.div>
       </div>
     </section>
   )

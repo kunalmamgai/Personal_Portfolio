@@ -1,16 +1,46 @@
 import { ArrowRight, Mail } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { lazy, Suspense, useCallback, useState } from 'react'
 import fallbackSvg from '@/assets/hero-fallback.svg'
 import { Badge } from '@/components/ui/Badge'
 import { LinkButton } from '@/components/ui/Button'
+import { ErrorBoundary } from '@/components/ui/ErrorBoundary'
 import { siteConfig } from '@/data/site'
+import type { Theme } from '@/hooks/useTheme'
+import { useWebGLSupport } from '@/hooks/useWebGLSupport'
+
+const HeroScene3D = lazy(() => import('./HeroScene3D'))
 
 interface HeroProps {
+  theme: Theme
   onNavigateAnchor: (href: string) => void
-  heroVisual?: ReactNode
 }
 
-export function Hero({ onNavigateAnchor, heroVisual }: HeroProps) {
+function HeroStaticFallback({ caption }: { caption: string }) {
+  return (
+    <div className="relative flex h-full w-full flex-col items-center justify-center rounded-md bg-surface-subtle/60 p-3 text-accent">
+      <img
+        src={fallbackSvg}
+        alt="Geometric architectural blueprint prism"
+        width={480}
+        height={480}
+        className="h-full w-full object-contain"
+      />
+      <span className="sr-only">{caption}</span>
+    </div>
+  )
+}
+
+export function Hero({ theme, onNavigateAnchor }: HeroProps) {
+  const { canRender3D, reason } = useWebGLSupport()
+  const [contextFailed, setContextFailed] = useState(false)
+
+  const handleContextLost = useCallback(() => {
+    setContextFailed(true)
+  }, [])
+
+  const show3D = canRender3D && !contextFailed
+  const fallbackNode = <HeroStaticFallback caption={reason ?? 'Static geometric illustration'} />
+
   return (
     <section
       aria-labelledby="hero-heading"
@@ -84,18 +114,25 @@ export function Hero({ onNavigateAnchor, heroVisual }: HeroProps) {
         </div>
 
         <div className="lg:col-span-5">
-          <div className="mx-auto aspect-square w-full max-w-md overflow-hidden rounded-lg border border-border bg-surface p-2 shadow-sm">
-            {heroVisual ?? (
-              <div className="flex h-full w-full flex-col items-center justify-center rounded-md bg-surface-subtle/60 p-3 text-accent">
-                <img
-                  src={fallbackSvg}
-                  alt="Geometric architectural blueprint prism"
-                  width={480}
-                  height={480}
-                  className="h-full w-full object-contain"
-                />
-              </div>
+          <div className="relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-lg border border-border bg-surface p-2 shadow-sm">
+            {show3D ? (
+              <ErrorBoundary fallback={fallbackNode}>
+                <Suspense fallback={fallbackNode}>
+                  <HeroScene3D theme={theme} onContextLost={handleContextLost} />
+                </Suspense>
+              </ErrorBoundary>
+            ) : (
+              fallbackNode
             )}
+
+            <div className="pointer-events-none absolute bottom-2 left-2 right-2 flex items-center justify-between rounded-sm border border-border bg-bg/80 px-2 py-0.5 backdrop-blur-sm">
+              <span className="font-mono text-xs text-text-muted">
+                {show3D ? 'Interactive 3D Polyhedron' : 'Blueprint Fallback'}
+              </span>
+              <span className="font-mono text-xs text-accent">
+                {show3D ? 'Drag to orbit' : 'Lightweight mode'}
+              </span>
+            </div>
           </div>
         </div>
       </div>

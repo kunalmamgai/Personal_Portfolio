@@ -1,10 +1,16 @@
+import { motion } from 'framer-motion'
 import { MapPin } from 'lucide-react'
 import profilePhoto from '@/assets/profile.jpeg'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { aboutData } from '@/data/about'
 import { siteConfig } from '@/data/site'
+import { useReducedMotionPreference } from '@/hooks/useReducedMotion'
+import { DEFAULT_VIEWPORT, getRevealVariants } from '@/lib/motion'
 
 export function AboutSection() {
+  const reducedMotion = useReducedMotionPreference()
+  const revealVariants = getRevealVariants(reducedMotion)
+
   return (
     <section
       id="about"
@@ -14,7 +20,13 @@ export function AboutSection() {
       <div className="mx-auto max-w-layout px-2 sm:px-3 lg:px-4">
         <SectionHeader index="04" eyebrow="Background" title="About" headingId="about-heading" />
 
-        <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
+        <motion.div
+          variants={revealVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={DEFAULT_VIEWPORT}
+          className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12"
+        >
           <div className="space-y-3 lg:col-span-7">
             <h3 className="font-display text-2xl font-bold tracking-tight text-text">
               {aboutData.headline}
@@ -68,7 +80,7 @@ export function AboutSection() {
               </figcaption>
             </figure>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   )

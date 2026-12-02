@@ -1,9 +1,16 @@
+import { motion } from 'framer-motion'
 import { Trophy } from 'lucide-react'
 import { Badge } from '@/components/ui/Badge'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { achievementsData } from '@/data/achievements'
+import { useReducedMotionPreference } from '@/hooks/useReducedMotion'
+import { DEFAULT_VIEWPORT, getRevealVariants, getStaggerContainerVariants } from '@/lib/motion'
 
 export function HackathonsSection() {
+  const reducedMotion = useReducedMotionPreference()
+  const itemVariants = getRevealVariants(reducedMotion)
+  const containerVariants = getStaggerContainerVariants(reducedMotion)
+
   return (
     <section
       id="hackathons"
@@ -19,9 +26,15 @@ export function HackathonsSection() {
           headingId="hackathons-heading"
         />
 
-        <ol className="relative ml-1 space-y-4 border-l border-border pl-3 md:ml-2 md:pl-4">
+        <motion.ol
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={DEFAULT_VIEWPORT}
+          className="relative ml-1 space-y-4 border-l border-border pl-3 md:ml-2 md:pl-4"
+        >
           {achievementsData.map((entry) => (
-            <li key={entry.id} className="relative">
+            <motion.li key={entry.id} variants={itemVariants} className="relative">
               <span
                 aria-hidden="true"
                 className="absolute -left-3 top-2 flex h-2 w-2 -translate-x-1/2 items-center justify-center rounded-full border border-accent bg-bg md:-left-4"
@@ -56,9 +69,9 @@ export function HackathonsSection() {
                   ))}
                 </ul>
               </div>
-            </li>
+            </motion.li>
           ))}
-        </ol>
+        </motion.ol>
       </div>
     </section>
   )
