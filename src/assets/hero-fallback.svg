@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" fill="none" role="img" aria-label="Architectural geometric prism illustration">
+  <rect x="32" y="32" width="416" height="416" rx="16" stroke="currentColor" stroke-opacity="0.18" stroke-dasharray="6 6" />
+  <circle cx="240" cy="240" r="144" stroke="currentColor" stroke-opacity="0.22" />
+  <circle cx="240" cy="240" r="96" stroke="#10B981" stroke-opacity="0.45" />
+  <polygon points="240,84 375,162 375,318 240,396 105,318 105,162" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.65" />
+  <polygon points="240,124 340,182 340,298 240,356 140,298 140,182" stroke="#10B981" stroke-width="1.5" />
+  <line x1="240" y1="84" x2="240" y2="396" stroke="currentColor" stroke-opacity="0.25" />
+  <line x1="105" y1="162" x2="375" y2="318" stroke="currentColor" stroke-opacity="0.25" />
+  <line x1="375" y1="162" x2="105" y2="318" stroke="currentColor" stroke-opacity="0.25" />
+  <circle cx="240" cy="240" r="12" fill="#10B981" />
+</svg>
