@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { MapPin } from 'lucide-react'
-import profilePhoto from '@/assets/profile.jpeg'
+import profilePhotoJpeg from '@/assets/profile.jpeg'
+import profilePhotoWebp from '@/assets/profile.webp'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { aboutData } from '@/data/about'
 import { siteConfig } from '@/data/site'
@@ -57,15 +58,18 @@ export function AboutSection() {
           <div className="lg:col-span-5">
             <figure className="mx-auto max-w-sm overflow-hidden rounded-lg border border-border bg-surface p-2">
               <div className="overflow-hidden rounded-md bg-surface-subtle">
-                <img
-                  src={profilePhoto}
-                  alt={aboutData.portraitAlt}
-                  width={1200}
-                  height={1600}
-                  loading="lazy"
-                  decoding="async"
-                  className="block h-auto w-full rounded-md"
-                />
+                <picture>
+                  <source srcSet={profilePhotoWebp} type="image/webp" />
+                  <img
+                    src={profilePhotoJpeg}
+                    alt={aboutData.portraitAlt}
+                    width={720}
+                    height={960}
+                    loading="lazy"
+                    decoding="async"
+                    className="block h-auto w-full rounded-md"
+                  />
+                </picture>
               </div>
 
               <figcaption className="mt-2 flex items-center justify-between gap-2 rounded-md border border-border bg-surface-subtle/60 px-2 py-1">

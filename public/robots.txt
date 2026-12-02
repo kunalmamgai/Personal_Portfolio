@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO: Replace example domain with your final deployed URL
+Sitemap: https://kunalmamgai.vercel.app/sitemap.xml

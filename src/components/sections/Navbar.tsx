@@ -48,10 +48,10 @@ export function Navbar({ theme, onToggleTheme, onNavigateAnchor }: NavbarProps) 
           <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-sm bg-accent font-mono text-xs font-bold text-accent-fg">
             {siteConfig.shortBrand}
           </span>
-          <span className="truncate">{siteConfig.name}</span>
+          <span className="whitespace-nowrap">{siteConfig.name}</span>
         </a>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-3 md:flex">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-2 md:flex lg:gap-3">
           {siteConfig.navItems.map((item) => (
             <a
               key={item.href}

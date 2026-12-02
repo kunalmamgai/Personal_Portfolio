@@ -20,12 +20,12 @@ export function ThemeToggle({ theme, onToggle }: ThemeToggleProps) {
       {isDark ? (
         <>
           <Sun className="h-2 w-2 text-accent" aria-hidden="true" />
-          <span className="hidden sm:inline">Light</span>
+          <span className="hidden lg:inline">Light</span>
         </>
       ) : (
         <>
           <Moon className="h-2 w-2 text-accent" aria-hidden="true" />
-          <span className="hidden sm:inline">Dark</span>
+          <span className="hidden lg:inline">Dark</span>
         </>
       )}
     </button>
