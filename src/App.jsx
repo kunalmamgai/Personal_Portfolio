@@ -197,32 +197,32 @@ export default function App() {
               </div>
             </Motion.div>
 
-            {/* Profile Photo Card */}
+            {/* Profile Photo Card — Full Image Display */}
             <Motion.div
               initial="hidden"
               animate="visible"
               transition={{ duration: 0.5, delay: 0.1 }}
               variants={fadeUp}
-              className="relative mx-auto w-full max-w-sm lg:max-w-none"
+              className="relative mx-auto w-full max-w-sm lg:max-w-md"
             >
-              <div className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/60 p-2.5 shadow-2xl">
-                <div className="relative overflow-hidden rounded-xl bg-zinc-950">
+              <div className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/60 p-3 shadow-2xl">
+                <div className="overflow-hidden rounded-xl bg-zinc-950">
                   <img
                     src={developerProfile.image}
                     alt={developerProfile.alt}
-                    className="h-80 sm:h-96 w-full object-cover object-top filter grayscale contrast-105 hover:grayscale-0 transition duration-700"
+                    className="block w-full h-auto rounded-xl transition duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                  
-                  <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between rounded-lg bg-zinc-900/90 border border-zinc-800/80 px-3.5 py-2.5 backdrop-blur-sm">
-                    <div>
-                      <p className="font-display font-semibold text-xs text-zinc-200">{developerProfile.name}</p>
-                      <p className="text-[11px] text-zinc-400">{developerProfile.role}</p>
-                    </div>
-                    <div className="flex items-center gap-1 text-[11px] text-zinc-400 font-mono">
-                      <FiMapPin className="text-xs text-zinc-400" />
-                      <span>Haldwani, IN</span>
-                    </div>
+                </div>
+                
+                {/* Clean Metadata Bar Below Photo */}
+                <div className="mt-3 flex items-center justify-between rounded-xl bg-zinc-900/90 border border-zinc-800/80 px-4 py-3">
+                  <div>
+                    <p className="font-display font-bold text-sm text-zinc-100">{developerProfile.name}</p>
+                    <p className="text-xs text-zinc-400">{developerProfile.role}</p>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-xs text-zinc-400 font-mono">
+                    <FiMapPin className="text-xs text-zinc-400" />
+                    <span>Haldwani, IN</span>
                   </div>
                 </div>
               </div>
