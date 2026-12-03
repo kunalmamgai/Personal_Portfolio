@@ -1,17 +1,15 @@
-import { Menu, X } from 'lucide-react'
+'use client'
+
+import { FileText, Menu, X } from 'lucide-react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { siteConfig } from '@/data/site'
-import type { Theme } from '@/hooks/useTheme'
 
-interface NavbarProps {
-  theme: Theme
-  onToggleTheme: () => void
-  onNavigateAnchor: (href: string) => void
-}
-
-export function Navbar({ theme, onToggleTheme, onNavigateAnchor }: NavbarProps) {
+export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const pathname = usePathname()
+  const isHome = pathname === '/'
 
   useEffect(() => {
     if (!menuOpen) return
@@ -22,45 +20,35 @@ export function Navbar({ theme, onToggleTheme, onNavigateAnchor }: NavbarProps) 
     return () => window.removeEventListener('keydown', handleKey)
   }, [menuOpen])
 
-  const handleLinkClick = (href: string) => {
-    setMenuOpen(false)
-    onNavigateAnchor(href)
-  }
+  const resolveHref = (href: string) => (isHome ? href : `/${href}`)
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-bg/90 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-obsidian-line/50 bg-obsidian/90 text-bone backdrop-blur-md">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded-md focus:bg-accent focus:px-2 focus:py-1 focus:text-sm focus:font-semibold focus:text-accent-fg"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded-md focus:bg-teal-signal focus:px-2 focus:py-1 focus:text-sm focus:font-semibold focus:text-teal-ink"
       >
         Skip to main content
       </a>
 
       <div className="mx-auto flex h-8 max-w-layout items-center justify-between gap-2 px-2 sm:px-3 lg:px-4">
-        <a
-          href="#top"
-          onClick={(event) => {
-            event.preventDefault()
-            handleLinkClick('#top')
-          }}
-          className="flex min-w-0 items-center gap-1 font-display text-base font-bold tracking-tight text-text transition-colors duration-fast hover:text-accent"
+        <Link
+          href="/"
+          onClick={() => setMenuOpen(false)}
+          className="flex items-center gap-1 font-display text-base font-bold tracking-tight text-bone transition-colors duration-150 hover:text-teal-signal"
         >
-          <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-sm bg-accent font-mono text-xs font-bold text-accent-fg">
+          <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-sm bg-teal-signal font-mono text-xs font-bold text-teal-ink">
             {siteConfig.shortBrand}
           </span>
           <span className="whitespace-nowrap">{siteConfig.name}</span>
-        </a>
+        </Link>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-2 md:flex lg:gap-3">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-3 md:flex">
           {siteConfig.navItems.map((item) => (
             <a
               key={item.href}
-              href={item.href}
-              onClick={(event) => {
-                event.preventDefault()
-                handleLinkClick(item.href)
-              }}
-              className="text-sm font-medium text-text-muted transition-colors duration-fast hover:text-text"
+              href={resolveHref(item.href)}
+              className="text-sm font-medium text-muted transition-colors duration-150 hover:text-teal-signal"
             >
               {item.label}
             </a>
@@ -72,12 +60,11 @@ export function Navbar({ theme, onToggleTheme, onNavigateAnchor }: NavbarProps) 
             href={siteConfig.resumeUrl}
             target="_blank"
             rel="noreferrer"
-            className="hidden h-5 items-center rounded-md border border-border bg-surface px-2 text-xs font-medium text-text transition-colors duration-fast hover:border-accent hover:text-accent sm:inline-flex"
+            className="inline-flex h-5 items-center gap-1 rounded-md border border-obsidian-line bg-obsidian-card px-2 text-xs font-medium text-bone transition-colors duration-150 hover:border-teal-signal hover:text-teal-signal"
           >
-            Resume
+            <FileText className="h-2 w-2 text-teal-signal" aria-hidden="true" />
+            <span>Resume</span>
           </a>
-
-          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
 
           <button
             type="button"
@@ -85,7 +72,7 @@ export function Navbar({ theme, onToggleTheme, onNavigateAnchor }: NavbarProps) 
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-5 w-5 items-center justify-center rounded-md border border-border bg-surface text-text transition-colors duration-fast hover:border-accent md:hidden"
+            className="inline-flex h-5 w-5 items-center justify-center rounded-md border border-obsidian-line bg-obsidian-card text-bone transition-colors duration-150 hover:border-teal-signal md:hidden"
           >
             {menuOpen ? (
               <X className="h-2 w-2" aria-hidden="true" />
@@ -100,33 +87,20 @@ export function Navbar({ theme, onToggleTheme, onNavigateAnchor }: NavbarProps) 
         <nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="border-t border-border bg-surface px-2 py-2 md:hidden"
+          className="border-t border-obsidian-line bg-obsidian px-2 py-2 md:hidden"
         >
           <ul className="flex flex-col gap-1">
             {siteConfig.navItems.map((item) => (
               <li key={item.href}>
                 <a
-                  href={item.href}
-                  onClick={(event) => {
-                    event.preventDefault()
-                    handleLinkClick(item.href)
-                  }}
-                  className="block rounded-md px-2 py-1 text-sm font-medium text-text hover:bg-surface-subtle hover:text-accent"
+                  href={resolveHref(item.href)}
+                  onClick={() => setMenuOpen(false)}
+                  className="block rounded-md px-2 py-1 text-sm font-medium text-bone hover:bg-obsidian-card hover:text-teal-signal"
                 >
                   {item.label}
                 </a>
               </li>
             ))}
-            <li>
-              <a
-                href={siteConfig.resumeUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="block rounded-md px-2 py-1 text-sm font-medium text-accent hover:bg-surface-subtle"
-              >
-                Resume (PDF)
-              </a>
-            </li>
           </ul>
         </nav>
       ) : null}

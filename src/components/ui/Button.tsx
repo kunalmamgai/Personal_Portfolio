@@ -6,11 +6,11 @@ type Size = 'sm' | 'md' | 'lg'
 
 const VARIANT_CLASSES: Record<Variant, string> = {
   primary:
-    'bg-accent text-accent-fg border border-transparent hover:opacity-90 active:opacity-80 font-semibold',
+    'bg-teal-signal text-teal-ink border border-transparent hover:opacity-90 active:opacity-80 font-semibold',
   secondary:
-    'bg-surface text-text border border-border hover:border-accent hover:text-accent font-medium',
+    'bg-obsidian-card text-bone border border-obsidian-line hover:border-teal-signal hover:text-teal-signal font-medium',
   ghost:
-    'bg-transparent text-text-muted border border-transparent hover:text-text hover:bg-surface-subtle font-medium',
+    'bg-transparent text-muted border border-transparent hover:text-bone hover:bg-obsidian-card font-medium',
 }
 
 const SIZE_CLASSES: Record<Size, string> = {
@@ -20,7 +20,7 @@ const SIZE_CLASSES: Record<Size, string> = {
 }
 
 const BASE_CLASSES =
-  'inline-flex items-center justify-center gap-1 font-sans transition-all duration-fast ease-editorial disabled:opacity-50 disabled:pointer-events-none'
+  'inline-flex items-center justify-center gap-1 font-sans transition-all duration-150 disabled:opacity-50 disabled:pointer-events-none'
 
 interface SharedProps {
   variant?: Variant

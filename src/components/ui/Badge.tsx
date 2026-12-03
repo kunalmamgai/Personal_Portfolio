@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 
-type BadgeVariant = 'default' | 'accent' | 'outline'
+type BadgeVariant = 'default' | 'accent' | 'outline' | 'solid'
 
 interface BadgeProps {
   children: ReactNode
@@ -10,9 +10,10 @@ interface BadgeProps {
 }
 
 const BADGE_CLASSES: Record<BadgeVariant, string> = {
-  default: 'bg-surface-subtle text-text-muted border border-border',
-  accent: 'bg-accent/10 text-accent border border-accent/30',
-  outline: 'bg-transparent text-text border border-border',
+  default: 'bg-obsidian-card text-muted border border-obsidian-line',
+  accent: 'bg-teal-signal/15 text-teal-signal border border-teal-signal/35',
+  outline: 'bg-transparent text-current border border-current/25',
+  solid: 'bg-obsidian text-teal-signal border border-obsidian',
 }
 
 export function Badge({ children, variant = 'default', className }: BadgeProps) {

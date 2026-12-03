@@ -57,7 +57,7 @@ export interface AchievementEntry {
   highlights: string[]
 }
 
-export type SkillGroupId = 'frontend' | 'backend' | 'mobile' | 'tools'
+export type SkillGroupId = 'languages' | 'frontend' | 'backend' | 'mobile' | 'ai' | 'tools'
 
 export interface SkillGroup {
   id: SkillGroupId
@@ -71,4 +71,34 @@ export interface AboutContent {
   paragraphs: [string, string]
   portraitAlt: string
   focusAreas: string[]
+}
+
+export interface ManifestoLine {
+  id: string
+  prefix: string
+  highlight: string
+  suffix?: string
+}
+
+export interface CollageItem {
+  id: string
+  tag: string
+  year: string
+  title: string
+  event: string
+  metric: string
+  stack: string[]
+  slug?: string
+  offsetClass: string
+  parallaxSpeed: number
+}
+
+export interface SplitColumnData {
+  id: 'code' | 'life'
+  eyebrow: string
+  title: string
+  subtitle: string
+  highlights: string[]
+  ctaLabel: string
+  ctaHref: string
 }

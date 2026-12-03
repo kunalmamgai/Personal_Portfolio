@@ -88,13 +88,13 @@ export function Modal({ isOpen, onClose, titleId, children }: ModalProps) {
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="relative z-10 max-h-modal w-full max-w-modal overflow-y-auto rounded-lg border border-border bg-surface p-3 text-text shadow-2xl md:p-4"
+        className="relative z-10 max-h-modal w-full max-w-modal overflow-y-auto rounded-lg border border-obsidian-line bg-obsidian-card p-3 text-bone shadow-2xl md:p-4"
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Close modal"
-          className="absolute right-3 top-3 inline-flex h-5 w-5 items-center justify-center rounded-md border border-border bg-surface-subtle text-text-muted transition-colors duration-fast hover:border-accent hover:text-text"
+          className="absolute right-3 top-3 inline-flex h-5 w-5 items-center justify-center rounded-md border border-obsidian-line bg-obsidian text-muted transition-colors duration-150 hover:border-teal-signal hover:text-bone"
         >
           <X className="h-2 w-2" aria-hidden="true" />
         </button>
