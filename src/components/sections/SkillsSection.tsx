@@ -1,62 +1,47 @@
-import { motion } from 'framer-motion'
 import { Badge } from '@/components/ui/Badge'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { skillsData } from '@/data/skills'
-import { useReducedMotionPreference } from '@/hooks/useReducedMotion'
-import { DEFAULT_VIEWPORT, getRevealVariants, getStaggerContainerVariants } from '@/lib/motion'
 
 export function SkillsSection() {
-  const reducedMotion = useReducedMotionPreference()
-  const itemVariants = getRevealVariants(reducedMotion)
-  const containerVariants = getStaggerContainerVariants(reducedMotion)
-
   return (
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="border-b border-border bg-bg py-8 md:py-12"
+      className="border-t border-obsidian-line bg-obsidian py-10 text-bone md:py-12"
     >
       <div className="mx-auto max-w-layout px-2 sm:px-3 lg:px-4">
         <SectionHeader
-          index="03"
+          index="06"
           eyebrow="Capabilities"
-          title="Skills & Tooling"
-          description="Grouped by engineering domain—focused on real technologies shipped in projects rather than arbitrary proficiency percentages."
+          title="Technical Stack"
+          description="Languages, frameworks, datastores, mobile libraries, and AI tooling used across shipped competition and production systems."
           headingId="skills-heading"
         />
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={DEFAULT_VIEWPORT}
-          className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
-        >
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {skillsData.map((group) => (
-            <motion.div
+            <div
               key={group.id}
-              variants={itemVariants}
-              whileHover={reducedMotion ? undefined : { y: -2 }}
-              className="flex flex-col justify-between rounded-lg border border-border bg-surface p-3 transition-colors duration-fast hover:border-accent"
+              className="flex flex-col justify-between rounded-xl border border-obsidian-line bg-obsidian-card p-3 transition-colors duration-150 hover:border-teal-signal/60"
             >
               <div className="space-y-1">
-                <h3 className="font-display text-xl font-bold text-text">{group.title}</h3>
-                <p className="text-xs text-text-muted">{group.summary}</p>
+                <h3 className="font-display text-xl font-bold text-bone">{group.title}</h3>
+                <p className="text-xs text-muted">{group.summary}</p>
               </div>
 
               <ul
                 aria-label={`${group.title} technologies`}
-                className="mt-3 flex flex-wrap gap-1 border-t border-border pt-2"
+                className="mt-3 flex flex-wrap gap-1 border-t border-obsidian-line pt-2"
               >
                 {group.items.map((item) => (
                   <li key={item}>
-                    <Badge variant={item.includes('TODO') ? 'outline' : 'default'}>{item}</Badge>
+                    <Badge>{item}</Badge>
                   </li>
                 ))}
               </ul>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   )

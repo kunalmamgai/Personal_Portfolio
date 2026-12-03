@@ -1,61 +1,39 @@
 # Kunal Mamgai — Engineering Portfolio
 
-Production portfolio built with **React 18**, **Vite**, **TypeScript**, **Tailwind CSS** (CSS-variable theme tokens on an `8px` spacing scale), **Framer Motion**, **React Router**, and **Three.js** (`@react-three/fiber` + `@react-three/drei`).
+Interactive narrative portfolio built with **Next.js (App Router)**, **React 18**, **TypeScript**, **Tailwind CSS**, **GSAP + ScrollTrigger**, and **Lenis** smooth scroll.
 
-## Architecture Highlights
+## Architecture & Interactive Sections
 
-- **Editorial Minimal Theme (Dark + Light):** CSS custom properties in [src/index.css](src/index.css) paired with Tailwind tokens in [tailwind.config.ts](tailwind.config.ts), synced with `prefers-color-scheme` and an explicit header toggle ([useTheme.ts](src/hooks/useTheme.ts)).
-- **Lazy 3D Hero with Graceful Fallback:** [HeroScene3D.tsx](src/components/sections/HeroScene3D.tsx) renders a single architectural wireframe + faceted prism centerpiece (`React.lazy` + `Suspense` + [ErrorBoundary.tsx](src/components/ui/ErrorBoundary.tsx)). Automatically falls back to [hero-fallback.svg](src/assets/hero-fallback.svg) on low-power devices, WebGL context failures, or `prefers-reduced-motion: reduce` ([useWebGLSupport.ts](src/hooks/useWebGLSupport.ts)).
-- **Typed Content Layer (`/src/data`):** Edit project case studies, hackathons, skills, bio copy, and social links without modifying UI components.
-- **Accessible & Responsive:** Semantic landmarks (`<header>`, `<nav>`, `<main>`, `<section>`, `<footer>`), skip-to-content link, modal focus trapping + `Escape` focus restoration ([Modal.tsx](src/components/ui/Modal.tsx)), WCAG AA contrast, and `jsx-a11y` lint enforcement.
+- **Hero Liquid Cursor Reveal ([HackerRevealHero.tsx](src/components/sections/HackerRevealHero.tsx)):** Stacks two pupil-aligned `896×1200` transparent portraits ([dev-base.webp](public/images/dev-base.webp) and [dev-hacker.webp](public/images/dev-hacker.webp)) over animated topographic contours ([topo-lines.svg](public/images/topo-lines.svg)). Desktop cursor movement paints an offscreen `destination-in` mask filtered through SVG `#gooey-edge` (`feColorMatrix 0 0 0 22 -9`), while touch devices support `touchmove` dragging plus a radial `DEV / HACKER` clip-path toggle.
+- **Dark Theme Scrub + Animated SVG Signature ([SignatureMarqueeSection.tsx](src/components/sections/SignatureMarqueeSection.tsx)):** Smoothly transitions the page palette (`#F4F4F0` -> `#0B1113`) via GSAP `ScrollTrigger`, pairing a seamless dual-span CSS marquee behind [profile.webp](public/images/profile.webp) with an SVG calligraphic stroke draw.
+- **Teal Block-Wipe Manifesto ([ManifestoSection.tsx](src/components/sections/ManifestoSection.tsx)):** Scroll-triggered `#2EE6D6` overlay bars wiping across bold uppercase engineering principles (`scaleX: 0 -> 1 -> 0`).
+- **Pinned Horizontal Hackathon Collage ([CollageSection.tsx](src/components/sections/CollageSection.tsx)):** Desktop `ScrollTrigger` horizontal pin (`scrub: 1`) with counter-parallax offset cards highlighting **Smart VIT Hackathon 2026 Winner (Top 10 / 174)**, Razorpay, Atomberg, INNOVIT, PlayHack, and HackWithHyderabad 3.0.
+- **In Code / Off Screen Split ([CodeLifeSplitSection.tsx](src/components/sections/CodeLifeSplitSection.tsx)):** Dual-column focus shift contrasting shipped technical architecture with competition sprint curiosity.
+- **Projects Hall of Fame & Dynamic Case Studies ([ProjectsHallOfFame.tsx](src/components/sections/ProjectsHallOfFame.tsx), [/projects/[slug]](src/app/projects/[slug]/page.tsx)):** Dark CSS Grid (`#11181B`) cards crossfading minimal technical emblems into bespoke SVG architecture previews on hover, with both quick-view modals and statically pre-rendered case study routes.
+- **Technical Stack & Contact ([SkillsSection.tsx](src/components/sections/SkillsSection.tsx), [ContactSection.tsx](src/components/sections/ContactSection.tsx)):** Resume-synced skill groups (no percentage bars), validated `mailto:` contact form, copy-to-clipboard email, and direct `/resume.pdf`.
 
-## Folder Structure
+## Accessibility & Performance Guardrails
 
-```text
-├── public/                 # Favicon, Open Graph PNG, robots.txt, sitemap.xml
-├── src/
-│   ├── assets/             # WebP + JPEG portrait, static hero fallback SVG
-│   ├── components/
-│   │   ├── ui/             # Reusable primitives (Button, Badge, Modal, ErrorBoundary, ThemeToggle)
-│   │   └── sections/       # Hero, HeroScene3D, Projects, ProjectDetailModal, Hackathons, Skills, About, Contact, Footer
-│   ├── data/               # Typed content files (site.ts, projects.ts, achievements.ts, skills.ts, about.ts)
-│   ├── hooks/              # useTheme, useReducedMotion, useWebGLSupport
-│   └── lib/                # cn helper and reduced-motion Framer Motion variants
-├── tailwind.config.ts      # Design tokens (colors, 8px spacing scale, fonts, radii)
-├── vercel.json             # SPA rewrites for React Router & immutable asset cache headers
-└── vite.config.ts          # Path alias + Rolldown vendor/Three.js bundle splitting
-```
-
-## Resume & Verified Portfolio Data
-
-All placeholder `TODO` entries have been replaced with verified details from [public/resume.pdf](public/resume.pdf):
-
-- **Resume PDF:** Served directly at `/resume.pdf` ([public/resume.pdf](public/resume.pdf)).
-- **Achievements:** Smart VIT Hackathon (SVH) 2026 Winner (Top 10 of 174 teams), INNOVIT National Finalist, and 5+ national hackathons/buildathons (Razorpay Agentic Commerce, Atomberg, PlayHack IIT Guwahati, HackWithHyderabad 3.0).
-- **Projects:** SURYA VPP, ReVise (`re-vise.vercel.app`), MARLIN, Razorpay Agentic Commerce, Adaptive DSA Platform, AquaPulse, VIGIL, and AR-Chaelogist.
-- **Domain Configuration:** Update canonical URLs in [index.html](index.html), [public/robots.txt](public/robots.txt), and [public/sitemap.xml](public/sitemap.xml) if deploying to a custom domain other than `kunalmamgai.vercel.app`.
+- **Reduced Motion:** `gsap.matchMedia()` checks `(prefers-reduced-motion: no-preference)` across Lenis and all ScrollTrigger timelines; CSS marquees/topo loops disable automatically under `prefers-reduced-motion: reduce`.
+- **Asset Preloading:** Both `dev-base.webp` (`120 KB`) and `dev-hacker.webp` (`84 KB`) are preloaded in `<head>` in [src/app/layout.tsx](src/app/layout.tsx) and paused off-screen via `IntersectionObserver`.
 
 ## Commands
 
 ```bash
 npm install          # Install dependencies
-npm run dev          # Start local dev server
+npm run dev          # Start Next.js dev server
 npm run typecheck    # Strict TypeScript check
-npm run lint         # ESLint + react-hooks + jsx-a11y check
+npm run lint         # ESLint + Next Core Web Vitals + jsx-a11y check
 npm run format       # Prettier formatting
 npm run format:check # Verify Prettier formatting
-npm run build        # Typecheck + Vite production build (dist/)
-npm run preview      # Preview production build locally
+npm run build        # Production Next.js build (.next/)
+npm run start        # Serve production build locally
 ```
 
 ## Deploy (Vercel)
 
-[vercel.json](vercel.json) is preconfigured for Vite (`npm run build` -> `dist/`), React Router SPA rewrites (`/projects/:slug`), and long-lived asset caching:
+[vercel.json](vercel.json) configures immutable caching on `/images/*` and security headers for native Next.js deployment:
 
 ```bash
 vercel --prod
 ```
-
-## Engineering Memory (Forge)
-
-This repository is linked via `.git/hooks/post-commit` to local **Forge** (`~/.forge/forge.db`), automatically recording new commits into the project engineering timeline.

@@ -1,11 +1,10 @@
-import { motion } from 'framer-motion'
+'use client'
+
 import { Check, Copy, ExternalLink, Send } from 'lucide-react'
 import { type FormEvent, useState } from 'react'
 import { Button } from '@/components/ui/Button'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { siteConfig } from '@/data/site'
-import { useReducedMotionPreference } from '@/hooks/useReducedMotion'
-import { DEFAULT_VIEWPORT, getRevealVariants } from '@/lib/motion'
 
 interface FormErrors {
   name?: string
@@ -14,8 +13,6 @@ interface FormErrors {
 }
 
 export function ContactSection() {
-  const reducedMotion = useReducedMotionPreference()
-  const revealVariants = getRevealVariants(reducedMotion)
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [message, setMessage] = useState('')
@@ -44,7 +41,6 @@ export function ContactSection() {
       return
     }
 
-    // Mailto fallback keeps contact working with zero backend; replace with Formspree/API URL if desired.
     const subject = encodeURIComponent(`Portfolio inquiry from ${name.trim()}`)
     const body = encodeURIComponent(
       `Name: ${name.trim()}\nEmail: ${email.trim()}\n\nMessage:\n${message.trim()}`
@@ -65,31 +61,29 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="bg-bg py-8 md:py-12">
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="border-t border-obsidian-line bg-obsidian py-10 text-bone md:py-12"
+    >
       <div className="mx-auto max-w-layout px-2 sm:px-3 lg:px-4">
         <SectionHeader
-          index="05"
+          index="07"
           eyebrow="Connect"
           title="Let’s Build Something Solid"
           description={siteConfig.availabilityNote}
           headingId="contact-heading"
         />
 
-        <motion.div
-          variants={revealVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={DEFAULT_VIEWPORT}
-          className="grid grid-cols-1 gap-4 lg:grid-cols-12"
-        >
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
           <form
             noValidate
             onSubmit={handleSubmit}
-            className="space-y-3 rounded-lg border border-border bg-surface p-3 md:p-4 lg:col-span-7"
+            className="space-y-3 rounded-xl border border-obsidian-line bg-obsidian-card p-3 md:p-4 lg:col-span-7"
           >
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-1">
-                <label htmlFor="contact-name" className="block text-sm font-medium text-text">
+                <label htmlFor="contact-name" className="block text-sm font-medium text-bone">
                   Name
                 </label>
                 <input
@@ -102,17 +96,17 @@ export function ContactSection() {
                   aria-invalid={Boolean(errors.name)}
                   aria-describedby={errors.name ? 'contact-name-error' : undefined}
                   placeholder="Your name"
-                  className="w-full rounded-md border border-border bg-bg px-2 py-1 text-sm text-text placeholder:text-text-muted focus:border-accent"
+                  className="w-full rounded-md border border-obsidian-line bg-obsidian px-2 py-1 text-sm text-bone placeholder:text-muted focus:border-teal-signal"
                 />
                 {errors.name ? (
-                  <p id="contact-name-error" className="text-xs text-accent">
+                  <p id="contact-name-error" className="text-xs text-teal-signal">
                     {errors.name}
                   </p>
                 ) : null}
               </div>
 
               <div className="space-y-1">
-                <label htmlFor="contact-email" className="block text-sm font-medium text-text">
+                <label htmlFor="contact-email" className="block text-sm font-medium text-bone">
                   Email
                 </label>
                 <input
@@ -125,10 +119,10 @@ export function ContactSection() {
                   aria-invalid={Boolean(errors.email)}
                   aria-describedby={errors.email ? 'contact-email-error' : undefined}
                   placeholder="you@example.com"
-                  className="w-full rounded-md border border-border bg-bg px-2 py-1 text-sm text-text placeholder:text-text-muted focus:border-accent"
+                  className="w-full rounded-md border border-obsidian-line bg-obsidian px-2 py-1 text-sm text-bone placeholder:text-muted focus:border-teal-signal"
                 />
                 {errors.email ? (
-                  <p id="contact-email-error" className="text-xs text-accent">
+                  <p id="contact-email-error" className="text-xs text-teal-signal">
                     {errors.email}
                   </p>
                 ) : null}
@@ -136,7 +130,7 @@ export function ContactSection() {
             </div>
 
             <div className="space-y-1">
-              <label htmlFor="contact-message" className="block text-sm font-medium text-text">
+              <label htmlFor="contact-message" className="block text-sm font-medium text-bone">
                 Message
               </label>
               <textarea
@@ -147,11 +141,11 @@ export function ContactSection() {
                 onChange={(event) => setMessage(event.target.value)}
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? 'contact-message-error' : undefined}
-                placeholder="Internship opportunity, hackathon team-up, or product idea..."
-                className="w-full rounded-md border border-border bg-bg px-2 py-1 text-sm text-text placeholder:text-text-muted focus:border-accent"
+                placeholder="Internship opportunity, hackathon sprint, or engineering question..."
+                className="w-full rounded-md border border-obsidian-line bg-obsidian px-2 py-1 text-sm text-bone placeholder:text-muted focus:border-teal-signal"
               />
               {errors.message ? (
-                <p id="contact-message-error" className="text-xs text-accent">
+                <p id="contact-message-error" className="text-xs text-teal-signal">
                   {errors.message}
                 </p>
               ) : null}
@@ -162,27 +156,27 @@ export function ContactSection() {
                 <Send className="h-2 w-2" aria-hidden="true" />
                 <span>Send via Email Client</span>
               </Button>
-              <p className="font-mono text-xs text-text-muted">Direct mailto composition</p>
+              <p className="font-mono text-xs text-muted">Direct mailto fallback</p>
             </div>
 
-            <p role="status" aria-live="polite" className="text-xs text-accent">
+            <p role="status" aria-live="polite" className="text-xs text-teal-signal">
               {statusMessage}
             </p>
           </form>
 
-          <aside className="flex flex-col justify-between gap-3 rounded-lg border border-border bg-surface p-3 md:p-4 lg:col-span-5">
+          <aside className="flex flex-col justify-between gap-3 rounded-xl border border-obsidian-line bg-obsidian-card p-3 md:p-4 lg:col-span-5">
             <div className="space-y-2">
-              <h3 className="font-display text-xl font-bold text-text">Direct Channels</h3>
-              <p className="text-sm text-text-muted">
-                Prefer direct outreach? Copy my email address or connect on GitHub and LinkedIn.
+              <h3 className="font-display text-xl font-bold text-bone">Direct Channels</h3>
+              <p className="text-sm text-muted">
+                Copy my email directly or inspect repositories, resume PDF, and LinkedIn profile.
               </p>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border bg-surface-subtle/60 p-2">
-                <span className="truncate font-mono text-xs text-text">{siteConfig.email}</span>
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-obsidian-line bg-obsidian p-2">
+                <span className="truncate font-mono text-xs text-bone">{siteConfig.email}</span>
                 <Button type="button" variant="secondary" size="sm" onClick={handleCopyEmail}>
                   {copied ? (
                     <>
-                      <Check className="h-2 w-2 text-accent" aria-hidden="true" />
+                      <Check className="h-2 w-2 text-teal-signal" aria-hidden="true" />
                       <span>Copied</span>
                     </>
                   ) : (
@@ -195,17 +189,17 @@ export function ContactSection() {
               </div>
             </div>
 
-            <ul aria-label="Social links" className="space-y-1 border-t border-border pt-3">
+            <ul aria-label="Social links" className="space-y-1 border-t border-obsidian-line pt-3">
               {siteConfig.socials.map((social) => (
                 <li key={social.label}>
                   <a
                     href={social.href}
                     target={social.external ? '_blank' : undefined}
                     rel={social.external ? 'noreferrer' : undefined}
-                    className="flex items-center justify-between rounded-md border border-border bg-bg px-2 py-1 text-sm text-text transition-colors duration-fast hover:border-accent hover:text-accent"
+                    className="flex items-center justify-between rounded-md border border-obsidian-line bg-obsidian px-2 py-1 text-sm text-bone transition-colors duration-150 hover:border-teal-signal hover:text-teal-signal"
                   >
                     <span className="font-medium">{social.label}</span>
-                    <span className="inline-flex items-center gap-1 font-mono text-xs text-text-muted">
+                    <span className="inline-flex items-center gap-1 font-mono text-xs text-muted">
                       <span>{social.handle}</span>
                       {social.external ? (
                         <ExternalLink className="h-2 w-2" aria-hidden="true" />
@@ -216,7 +210,7 @@ export function ContactSection() {
               ))}
             </ul>
           </aside>
-        </motion.div>
+        </div>
       </div>
     </section>
   )
