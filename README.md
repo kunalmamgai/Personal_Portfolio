@@ -26,15 +26,14 @@ Production portfolio built with **React 18**, **Vite**, **TypeScript**, **Tailwi
 └── vite.config.ts          # Path alias + Rolldown vendor/Three.js bundle splitting
 ```
 
-## Remaining `TODO` Items Before Public Launch
+## Resume & Verified Portfolio Data
 
-All placeholder items are explicitly marked `TODO` in the data/static files:
+All placeholder `TODO` entries have been replaced with verified details from [public/resume.pdf](public/resume.pdf):
 
-1. **Resume PDF:** Place your compiled PDF at `public/resume.pdf` ([src/data/site.ts](src/data/site.ts)).
-2. **Tagline:** Customize `siteConfig.tagline` in [src/data/site.ts](src/data/site.ts) if desired.
-3. **Mobile Project & Skills:** Replace `todo-mobile-product` in [src/data/projects.ts](src/data/projects.ts) and confirm `Mobile` stack tags in [src/data/skills.ts](src/data/skills.ts).
-4. **Live Links & Verified Benchmarks:** Add hosted demo URLs and any verified metrics in [src/data/projects.ts](src/data/projects.ts) plus update `todo-hackathon-slot` in [src/data/achievements.ts](src/data/achievements.ts).
-5. **Production Domain:** Update canonical URLs in [index.html](index.html), [public/robots.txt](public/robots.txt), and [public/sitemap.xml](public/sitemap.xml) if using a custom domain instead of `kunalmamgai.vercel.app`.
+- **Resume PDF:** Served directly at `/resume.pdf` ([public/resume.pdf](public/resume.pdf)).
+- **Achievements:** Smart VIT Hackathon (SVH) 2026 Winner (Top 10 of 174 teams), INNOVIT National Finalist, and 5+ national hackathons/buildathons (Razorpay Agentic Commerce, Atomberg, PlayHack IIT Guwahati, HackWithHyderabad 3.0).
+- **Projects:** SURYA VPP, ReVise (`re-vise.vercel.app`), MARLIN, Razorpay Agentic Commerce, Adaptive DSA Platform, AquaPulse, VIGIL, and AR-Chaelogist.
+- **Domain Configuration:** Update canonical URLs in [index.html](index.html), [public/robots.txt](public/robots.txt), and [public/sitemap.xml](public/sitemap.xml) if deploying to a custom domain other than `kunalmamgai.vercel.app`.
 
 ## Commands
 

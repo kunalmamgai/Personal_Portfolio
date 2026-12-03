@@ -73,31 +73,35 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 pt-1">
-            <LinkButton
-              href={project.links.repo}
-              target="_blank"
-              rel="noreferrer"
-              variant="primary"
-              size="md"
-            >
-              <GitBranch className="h-2 w-2" aria-hidden="true" />
-              <span>Repository</span>
-            </LinkButton>
+          {project.links.repo || project.links.live ? (
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              {project.links.repo ? (
+                <LinkButton
+                  href={project.links.repo}
+                  target="_blank"
+                  rel="noreferrer"
+                  variant="primary"
+                  size="md"
+                >
+                  <GitBranch className="h-2 w-2" aria-hidden="true" />
+                  <span>Repository</span>
+                </LinkButton>
+              ) : null}
 
-            {project.links.live ? (
-              <LinkButton
-                href={project.links.live}
-                target="_blank"
-                rel="noreferrer"
-                variant="secondary"
-                size="md"
-              >
-                <ExternalLink className="h-2 w-2" aria-hidden="true" />
-                <span>Live Deployment</span>
-              </LinkButton>
-            ) : null}
-          </div>
+              {project.links.live ? (
+                <LinkButton
+                  href={project.links.live}
+                  target="_blank"
+                  rel="noreferrer"
+                  variant={project.links.repo ? 'secondary' : 'primary'}
+                  size="md"
+                >
+                  <ExternalLink className="h-2 w-2" aria-hidden="true" />
+                  <span>Live Deployment</span>
+                </LinkButton>
+              ) : null}
+            </div>
+          ) : null}
         </div>
       ) : null}
     </Modal>

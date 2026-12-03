@@ -124,7 +124,7 @@ export function Navbar({ theme, onToggleTheme, onNavigateAnchor }: NavbarProps) 
                 rel="noreferrer"
                 className="block rounded-md px-2 py-1 text-sm font-medium text-accent hover:bg-surface-subtle"
               >
-                Resume (PDF / TODO)
+                Resume (PDF)
               </a>
             </li>
           </ul>

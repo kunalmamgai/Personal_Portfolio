@@ -1,15 +1,15 @@
 import type { AboutContent } from './types'
 
 export const aboutData: AboutContent = {
-  headline: 'Engineering practical software from first principles to shipped product.',
+  headline: 'Building full-stack, AI, and mobile software that ships under deadline.',
   paragraphs: [
-    'I am a second-year B.Tech Computer Science student based in Haldwani, Uttarakhand, focused on building full-stack web applications, mobile-ready products, and applied AI tools. Whether modeling campus energy telemetry in a Three.js digital twin or structuring policy-gated FastAPI services under a 24-hour hackathon clock, I care deeply about clear architecture and reliable execution.',
-    'My engineering habits started with C++ data structures, mathematical problem solving, and rapid hackathon prototyping—including finishing as a National Finalist at INNOVIT with AR-Chaelogist and shipping an AI payment risk agent at Razorpay AI Buildathon. Outside competition sprints, I build local-first developer tooling like Forge and refine interfaces until they stay fast on everyday mobile devices.',
+    'I am a second-year B.Tech Computer Science and Engineering student at VIT Bhopal University specializing in full-stack and applied AI systems with React, TypeScript, FastAPI, and Three.js. Across 8+ shipped projects spanning renewable energy virtual power plants, marine analytics, fintech agents, developer tooling, and IoT prognostics, I focus on turning messy multi-source constraints into dependable software.',
+    'Competing in 5+ hackathons and buildathons—most recently winning Smart VIT Hackathon 2026 (top 10 of 174 teams) with SURYA, reaching the INNOVIT National Finals, and shipping for Razorpay, Atomberg, PlayHack (IIT Guwahati), and HackWithHyderabad 3.0—taught me how to pair clean architecture with rapid execution. I am currently seeking a full-stack or AI software engineering internship.',
   ],
   portraitAlt: 'Portrait photo of Kunal Mamgai outdoors in natural lighting',
   focusAreas: [
-    'Full-stack React + TypeScript + FastAPI systems',
-    'Cross-platform mobile & offline-resilient UX',
-    'Performance-first 3D & developer tooling',
+    'Full-stack React / TypeScript + FastAPI / PostgreSQL systems',
+    'Stateful AI agents, guardrails & persistent memory (Gemini, Grok, Hindsight)',
+    'Cross-platform mobile development with React Native, Expo, NativeWind & Zustand',
   ],
 }

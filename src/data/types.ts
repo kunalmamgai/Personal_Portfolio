@@ -23,7 +23,7 @@ export interface SiteConfig {
   socials: SocialLink[]
 }
 
-export type ProjectCategory = 'All' | 'Full-Stack' | 'AI / Backend' | 'Mobile'
+export type ProjectCategory = 'All' | 'Full-Stack' | 'AI / Agents' | 'Systems & IoT'
 
 export interface ProjectEntry {
   slug: string
@@ -35,7 +35,7 @@ export interface ProjectEntry {
   impactMetricOrAward: string
   isTodo?: boolean
   links: {
-    repo: string
+    repo?: string
     live?: string
   }
   detail: {

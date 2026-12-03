@@ -10,7 +10,7 @@ import { useReducedMotionPreference } from '@/hooks/useReducedMotion'
 import { cn } from '@/lib/cn'
 import { DEFAULT_VIEWPORT, getRevealVariants, getStaggerContainerVariants } from '@/lib/motion'
 
-const CATEGORIES: ProjectCategory[] = ['All', 'Full-Stack', 'AI / Backend', 'Mobile']
+const CATEGORIES: ProjectCategory[] = ['All', 'Full-Stack', 'AI / Agents', 'Systems & IoT']
 
 interface ProjectsSectionProps {
   onSelectProject: (project: ProjectEntry) => void
@@ -132,16 +132,18 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                 </Button>
 
                 <div className="flex items-center gap-2">
-                  <a
-                    href={project.links.repo}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`${project.title} GitHub repository`}
-                    className="inline-flex items-center gap-1 font-mono text-xs text-text-muted transition-colors duration-fast hover:text-accent"
-                  >
-                    <FolderGit2 className="h-2 w-2" aria-hidden="true" />
-                    <span>Repo</span>
-                  </a>
+                  {project.links.repo ? (
+                    <a
+                      href={project.links.repo}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${project.title} GitHub repository`}
+                      className="inline-flex items-center gap-1 font-mono text-xs text-text-muted transition-colors duration-fast hover:text-accent"
+                    >
+                      <FolderGit2 className="h-2 w-2" aria-hidden="true" />
+                      <span>Repo</span>
+                    </a>
+                  ) : null}
 
                   {project.links.live ? (
                     <a

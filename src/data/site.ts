@@ -1,17 +1,16 @@
 import type { SiteConfig } from './types'
 
 export const siteConfig: SiteConfig = {
-  // Verified identity from repository; update or mark TODO as needed.
   name: 'Kunal Mamgai',
   shortBrand: 'KM.',
-  role: 'Second-year B.Tech CSE student who builds full-stack and mobile products and competes in hackathons',
-  // TODO: Replace with your final custom one-line tagline if preferred.
-  tagline: 'I build full-stack, 3D, and AI systems that ship cleanly under hackathon deadlines.',
-  location: 'Haldwani, Uttarakhand, IN',
+  role: 'Second-year B.Tech CSE student at VIT Bhopal University building full-stack, mobile, and applied AI systems',
+  tagline:
+    'Winner of Smart VIT Hackathon 2026 (Top 10 / 174) — shipping full-stack, 3D, and AI systems under deadline.',
+  location: 'Uttarakhand, India',
   email: 'kunalmamgai@gmail.com',
-  // TODO: Add your compiled PDF at public/resume.pdf before publishing.
   resumeUrl: '/resume.pdf',
-  availabilityNote: 'Open to software engineering internships & hackathon collaborations.',
+  availabilityNote:
+    'Seeking a full-stack / AI software engineering internship & hackathon collaborations.',
   navItems: [
     { label: 'Projects', href: '#projects' },
     { label: 'Hackathons', href: '#hackathons' },
@@ -28,8 +27,8 @@ export const siteConfig: SiteConfig = {
     },
     {
       label: 'LinkedIn',
-      href: 'https://www.linkedin.com/in/kunal-mamgai-777k/',
-      handle: 'linkedin.com/in/kunal-mamgai-777k',
+      href: 'https://www.linkedin.com/in/kunal-mamgai-37620638b/',
+      handle: 'linkedin.com/in/kunal-mamgai-37620638b',
       external: true,
     },
     {

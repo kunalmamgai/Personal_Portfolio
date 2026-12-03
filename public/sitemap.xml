@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- TODO: Replace kunalmamgai.vercel.app with your final custom domain if different -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://kunalmamgai.vercel.app/</loc>
@@ -9,20 +8,40 @@
   <url>
     <loc>https://kunalmamgai.vercel.app/projects/surya-vpp</loc>
     <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kunalmamgai.vercel.app/projects/revise-agent</loc>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kunalmamgai.vercel.app/projects/razorpay-ai-agent</loc>
+    <loc>https://kunalmamgai.vercel.app/projects/marlin</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kunalmamgai.vercel.app/projects/razorpay-agentic-commerce</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kunalmamgai.vercel.app/projects/adaptive-dsa</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://kunalmamgai.vercel.app/projects/aquapulse-atomberg</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://kunalmamgai.vercel.app/projects/vigil-bot-detection</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://kunalmamgai.vercel.app/projects/ar-chaelogist</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://kunalmamgai.vercel.app/projects/hackmatrix-ewaste</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

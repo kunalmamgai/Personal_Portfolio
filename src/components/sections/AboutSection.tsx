@@ -75,11 +75,11 @@ export function AboutSection() {
               <figcaption className="mt-2 flex items-center justify-between gap-2 rounded-md border border-border bg-surface-subtle/60 px-2 py-1">
                 <div>
                   <p className="font-display text-sm font-bold text-text">{siteConfig.name}</p>
-                  <p className="text-xs text-text-muted">B.Tech CSE • Full-Stack &amp; AI</p>
+                  <p className="text-xs text-text-muted">VIT Bhopal • B.Tech CSE</p>
                 </div>
                 <div className="inline-flex items-center gap-1 font-mono text-xs text-text-muted">
                   <MapPin className="h-2 w-2 text-accent" aria-hidden="true" />
-                  <span>Haldwani, IN</span>
+                  <span>Uttarakhand, IN</span>
                 </div>
               </figcaption>
             </figure>
