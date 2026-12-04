@@ -1,0 +1,15 @@
+---
+description: Query and update the local Forge engineering memory graph via MCP
+alwaysApply: true
+---
+
+# Forge Engineering Memory Workflow
+
+1. **Before non-trivial changes or debugging:**
+   - Call `search_memories` or `find_related_failures` on the `forge` MCP server whenever we work on architecture, scroll/animation timing, auth, build configs, or recurring bugs.
+   - Respect `[SUPERSEDED]` markers—do not recommend retired stacks or old approaches.
+
+2. **After solving a non-trivial bug or making a design decision:**
+   - Call `propose_memory` with a concise `title`, `what_happened`, `fix`, `lesson`, relevant `technologies`, and `artifacts` (`commit:<sha>` or `file:<path>`).
+   - Do NOT call `propose_memory` for trivial typos, CSS spacing tweaks, or routine formatting commits.
+   - Briefly tell me the draft ID so I can review and approve it in Forge.
