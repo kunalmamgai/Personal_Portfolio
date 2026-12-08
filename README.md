@@ -25,7 +25,7 @@ Interactive narrative developer portfolio for **Kunal Mamgai** (Second-year B.Te
 | **Language**               | TypeScript `^6.0.3` (`strict: true`, `allowJs: false`)                                                            |
 | **Styling & Tokens**       | Tailwind CSS `^3.4.19`, PostCSS `^8.5.34`, custom `8px` spacing scale in [tailwind.config.ts](tailwind.config.ts) |
 | **Motion & Smooth Scroll** | GSAP `^3.15.1` (`ScrollTrigger`), Lenis `^1.3.30`                                                                 |
-| **UI & Icons**             | Lucide React `^1.86.0`, custom SVG emblems & architectural previews                                               |
+| **UI & Icons**             | Lucide React `^1.86.0`, Simple Icons `^16.40.0`, custom SVG emblems & architectural previews                      |
 | **Quality & Tooling**      | ESLint `^9.39.4`, `eslint-config-next`, Prettier `^3.10.1`, Vercel deployment config                              |
 
 ---
@@ -34,16 +34,16 @@ Interactive narrative developer portfolio for **Kunal Mamgai** (Second-year B.Te
 
 The landing route ([src/app/page.tsx](src/app/page.tsx)) renders a fixed [Navbar](src/components/sections/Navbar.tsx), 8 sequential sections inside `<main id="main-content">`, and [Footer](src/components/sections/Footer.tsx):
 
-| Order | Section / Anchor                         | Component                                                                          | Summary                                                                                                                                                                                  |
-| :---- | :--------------------------------------- | :--------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `00`  | Hero (`#top`)                            | [HackerRevealHero.tsx](src/components/sections/HackerRevealHero.tsx)               | 4-canvas gooey liquid mask (`pointermove` / `touchmove`), `#gooey-edge` filter, `IntersectionObserver` pause, and `DEV` / `HACKER` radial toggle.                                        |
-| `01`  | Theme & Signature (`#signature-section`) | [SignatureMarqueeSection.tsx](src/components/sections/SignatureMarqueeSection.tsx) | Scrubbed body palette flip (`#F4F4F0` -> `#0B1113`), dual-span CSS marquee behind [profile.webp](public/images/profile.webp), and SVG calligraphic stroke draw.                          |
-| `02`  | Engineering Philosophy                   | [ManifestoSection.tsx](src/components/sections/ManifestoSection.tsx)               | Scroll-triggered `#2EE6D6` overlay bars wiping across four uppercase engineering principles (`scaleX: 0 -> 1 -> 0`).                                                                     |
-| `03`  | Milestones (`#hackathons`)               | [CollageSection.tsx](src/components/sections/CollageSection.tsx)                   | Desktop (`>= 768px`) pinned horizontal `ScrollTrigger` track (`scrub: 1`) with vertical counter-parallax cards; single-column grid on mobile / reduced motion.                           |
-| `04`  | Dual Lens (`#about`)                     | [CodeLifeSplitSection.tsx](src/components/sections/CodeLifeSplitSection.tsx)       | Interactive `01 / IN CODE` vs `02 / OFF SCREEN` split panel highlighting shipped systems and competition sprints, with hover/focus dimming.                                              |
-| `05`  | Hall of Fame (`#projects`)               | [ProjectsHallOfFame.tsx](src/components/sections/ProjectsHallOfFame.tsx)           | Category-filtered project grid with emblem-to-schematic crossfade, quick-view [ProjectDetailModal.tsx](src/components/sections/ProjectDetailModal.tsx), and links to `/projects/[slug]`. |
-| `06`  | Capabilities (`#skills`)                 | [SkillsSection.tsx](src/components/sections/SkillsSection.tsx)                     | Six resume-aligned skill groups (`Languages`, `Frontend`, `Backend & Data`, `Mobile`, `Applied AI`, `Tools`) without arbitrary percentage bars.                                          |
-| `07`  | Connect (`#contact`)                     | [ContactSection.tsx](src/components/sections/ContactSection.tsx)                   | Client-validated inquiry form launching a pre-filled `mailto:` draft, one-click email clipboard copy, `aria-live` status feedback, and social links.                                     |
+| Order | Section / Anchor                         | Component                                                                          | Summary                                                                                                                                                                                                                                                               |
+| :---- | :--------------------------------------- | :--------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `00`  | Hero (`#top`)                            | [HackerRevealHero.tsx](src/components/sections/HackerRevealHero.tsx)               | 4-canvas gooey liquid mask (`pointermove` / `touchmove`), `#gooey-edge` filter, `IntersectionObserver` pause, and `DEV` / `HACKER` radial toggle.                                                                                                                     |
+| `01`  | Theme & Signature (`#signature-section`) | [SignatureMarqueeSection.tsx](src/components/sections/SignatureMarqueeSection.tsx) | Scrubbed body palette flip (`#F4F4F0` -> `#0B1113`), dual-span CSS marquee behind [profile.webp](public/images/profile.webp), and SVG calligraphic stroke draw.                                                                                                       |
+| `02`  | Engineering Philosophy                   | [ManifestoSection.tsx](src/components/sections/ManifestoSection.tsx)               | Scroll-triggered `#2EE6D6` overlay bars wiping across four uppercase engineering principles (`scaleX: 0 -> 1 -> 0`).                                                                                                                                                  |
+| `03`  | Milestones (`#hackathons`)               | [CollageSection.tsx](src/components/sections/CollageSection.tsx)                   | Desktop (`>= 768px`) pinned horizontal `ScrollTrigger` track (`scrub: 1`) with vertical counter-parallax cards; single-column grid on mobile / reduced motion.                                                                                                        |
+| `04`  | Dual Lens (`#about`)                     | [CodeLifeSplitSection.tsx](src/components/sections/CodeLifeSplitSection.tsx)       | Interactive `01 / IN CODE` vs `02 / OFF SCREEN` split panel highlighting shipped systems and competition sprints, with hover/focus dimming.                                                                                                                           |
+| `05`  | Hall of Fame (`#projects`)               | [ProjectsHallOfFame.tsx](src/components/sections/ProjectsHallOfFame.tsx)           | Category-filtered project grid with emblem-to-schematic crossfade, quick-view [ProjectDetailModal.tsx](src/components/sections/ProjectDetailModal.tsx), and links to `/projects/[slug]`.                                                                              |
+| `06`  | Capabilities (`#skills`)                 | [SkillsSection.tsx](src/components/sections/SkillsSection.tsx)                     | Asymmetric 12-column Bento showcase (`Frontend`, `Languages`, `Backend & Data`, `Applied AI`, `Tools`, `Mobile`) with `Simple Icons` pills, rAF spotlight borders, cross-card companion highlights, and interactive Proof Telemetry Bar linked to `/projects/[slug]`. |
+| `07`  | Connect (`#contact`)                     | [ContactSection.tsx](src/components/sections/ContactSection.tsx)                   | Client-validated inquiry form launching a pre-filled `mailto:` draft, one-click email clipboard copy, `aria-live` status feedback, and social links.                                                                                                                  |
 
 ---
 
@@ -111,7 +111,7 @@ For full token tables, shader/canvas composite steps, and `ScrollTrigger` contra
 │   ├── components/
 │   │   ├── providers/                # SmoothScrollProvider (Lenis + GSAP ticker sync)
 │   │   ├── sections/                 # Hero, Signature, Manifesto, Collage, Split, Projects, Skills, Contact, Navbar, Footer
-│   │   └── ui/                       # Badge, Button/LinkButton, Modal, ProjectVisuals, SectionHeader
+│   │   └── ui/                       # Badge, Button/LinkButton, Modal, ProjectVisuals, SectionHeader, SkillIcon
 │   ├── data/                         # Typed content layer (site, narrative, projects, skills, types)
 │   ├── hooks/                        # useReducedMotionPreference
 │   └── lib/                          # cn className helper
@@ -133,7 +133,7 @@ All copy, links, hackathons, skills, and project case studies live in typed modu
 3. **Projects & Case Studies ([src/data/projects.ts](src/data/projects.ts)):** Add or update `ProjectEntry` objects. Whenever you add a new `slug`:
    - Add a matching emblem and hover schematic config in [src/components/ui/ProjectVisuals.tsx](src/components/ui/ProjectVisuals.tsx) (`ProjectEmblemSvg` and `ProjectHoverPreview`).
    - Add the new `/projects/<slug>` URL to [public/sitemap.xml](public/sitemap.xml).
-4. **Skills ([src/data/skills.ts](src/data/skills.ts)):** Edit the 6 `SkillGroup` entries (`languages`, `frontend`, `backend`, `mobile`, `ai`, `tools`).
+4. **Skills ([src/data/skills.ts](src/data/skills.ts)):** Edit the 6 Bento `SkillGroup` entries (`frontend`, `languages`, `backend`, `ai`, `tools`, `mobile`) and each `SkillItem` (`brandHex`, `usage`, `projectSlugs`, `related`).
 5. **Domain & SEO Metadata:** If deploying to a custom domain instead of `kunalmamgai.vercel.app`, update `metadataBase` and `personJsonLd.url` in [src/app/layout.tsx](src/app/layout.tsx), [public/robots.txt](public/robots.txt), and [public/sitemap.xml](public/sitemap.xml).
 
 ---
