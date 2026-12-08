@@ -1,5 +1,7 @@
 'use client'
 
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowUpRight, Sparkles, X } from 'lucide-react'
 import Link from 'next/link'
 import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -8,7 +10,12 @@ import { SkillIcon } from '@/components/ui/SkillIcon'
 import { projectsData } from '@/data/projects'
 import { skillsData } from '@/data/skills'
 import type { SkillId, SkillItem } from '@/data/types'
+import { useReducedMotionPreference } from '@/hooks/useReducedMotion'
 import { cn } from '@/lib/cn'
+
+gsap.registerPlugin(ScrollTrigger)
+
+const SCRAMBLE_CHARS = '0123456789ABCDEF/#*'
 
 const PROOF_PROJECT_LABELS: Record<string, string> = {
   'razorpay-agentic-commerce': 'Razorpay Agent',
@@ -19,14 +26,62 @@ function getProofProjectLabel(slug: string, title: string): string {
   return PROOF_PROJECT_LABELS[slug] ?? title.split(':')[0]
 }
 
+interface IndexBadgeProps {
+  label: string
+  triggerCount: number
+  reducedMotion: boolean
+}
+
+function CardIndexBadge({ label, triggerCount, reducedMotion }: IndexBadgeProps) {
+  const [scrambledText, setScrambledText] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (reducedMotion || triggerCount === 0) {
+      return
+    }
+
+    let step = 0
+    const totalSteps = 4
+    const timer = window.setInterval(() => {
+      step += 1
+      if (step >= totalSteps) {
+        window.clearInterval(timer)
+        setScrambledText(null)
+        return
+      }
+      const next = label
+        .split('')
+        .map((ch) => {
+          if (ch === ' ' || ch === '/') return ch
+          return SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)]
+        })
+        .join('')
+      setScrambledText(next)
+    }, 45)
+
+    return () => {
+      window.clearInterval(timer)
+    }
+  }, [label, triggerCount, reducedMotion])
+
+  return (
+    <span className="font-mono text-xs tracking-wider text-muted transition-colors duration-200 group-hover/card:text-teal-signal group-focus-within/card:text-teal-signal">
+      {reducedMotion ? label : (scrambledText ?? label)}
+    </span>
+  )
+}
+
 export function SkillsSection() {
   const sectionRef = useRef<HTMLElement>(null)
+  const gridRef = useRef<HTMLDivElement>(null)
   const cardRefs = useRef<Array<HTMLDivElement | null>>([])
   const rafRef = useRef<number | null>(null)
   const lastPointerRef = useRef<{ x: number; y: number } | null>(null)
 
+  const reducedMotion = useReducedMotionPreference()
   const [hoveredId, setHoveredId] = useState<SkillId | null>(null)
   const [lockedId, setLockedId] = useState<SkillId | null>(null)
+  const [scrambleCounts, setScrambleCounts] = useState<Record<string, number>>({})
 
   const skillById = useMemo(() => {
     const map = new Map<SkillId, SkillItem>()
@@ -79,6 +134,41 @@ export function SkillsSection() {
     }
   }, [lockedId])
 
+  // GSAP ScrollTrigger card stagger entrance (skipped under prefers-reduced-motion)
+  useEffect(() => {
+    const gridEl = gridRef.current
+    if (!gridEl) return
+
+    const mm = gsap.matchMedia()
+
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const cards = cardRefs.current.filter((el): el is HTMLDivElement => el !== null)
+      if (cards.length === 0) return
+
+      const ctx = gsap.context(() => {
+        gsap.from(cards, {
+          y: 24,
+          opacity: 0,
+          duration: 0.5,
+          stagger: 0.07,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: gridEl,
+            start: 'top 84%',
+            once: true,
+          },
+        })
+      }, sectionRef)
+
+      return () => ctx.revert()
+    })
+
+    return () => {
+      mm.revert()
+    }
+  }, [])
+
   // Cleanup any pending spotlight rAF on unmount
   useEffect(() => {
     return () => {
@@ -120,6 +210,13 @@ export function SkillsSection() {
       if (!card) continue
       card.style.setProperty('--spotlight-opacity', '0')
     }
+  }, [])
+
+  const triggerCardScramble = useCallback((groupId: string) => {
+    setScrambleCounts((prev) => ({
+      ...prev,
+      [groupId]: (prev[groupId] ?? 0) + 1,
+    }))
   }, [])
 
   const proofProjects = useMemo(() => {
@@ -218,6 +315,7 @@ export function SkillsSection() {
 
         {/* Asymmetric 12-Column Bento Grid */}
         <div
+          ref={gridRef}
           onPointerMove={handleGridPointerMove}
           onPointerLeave={handleGridPointerLeave}
           className="grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-3 lg:grid-cols-12"
@@ -228,6 +326,8 @@ export function SkillsSection() {
               ref={(el) => {
                 cardRefs.current[idx] = el
               }}
+              onMouseEnter={() => triggerCardScramble(group.id)}
+              onFocusCapture={() => triggerCardScramble(group.id)}
               className={cn(
                 'bento-card group/card flex flex-col rounded-xl border border-obsidian-line bg-[#11181B] p-3 transition-colors duration-200 hover:border-teal-signal/30',
                 group.colSpanClass
@@ -236,9 +336,11 @@ export function SkillsSection() {
               <div className="relative z-10">
                 <div className="flex items-baseline justify-between gap-2">
                   <h3 className="font-display text-xl font-bold text-bone">{group.title}</h3>
-                  <span className="font-mono text-xs tracking-wider text-muted transition-colors duration-200 group-hover/card:text-teal-signal group-focus-within/card:text-teal-signal">
-                    {group.indexLabel}
-                  </span>
+                  <CardIndexBadge
+                    label={group.indexLabel}
+                    triggerCount={scrambleCounts[group.id] ?? 0}
+                    reducedMotion={reducedMotion}
+                  />
                 </div>
 
                 <p className="mt-1 text-xs text-muted">{group.summary}</p>
