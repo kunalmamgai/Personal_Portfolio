@@ -33,6 +33,97 @@
   }
 }
 
+/* Bento spotlight border & subtle teal interior wash (hover-capable pointers only) */
+.bento-card {
+  position: relative;
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  --spotlight-opacity: 0;
+}
+
+@media (hover: hover) {
+  .bento-card::before,
+  .bento-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: var(--spotlight-opacity);
+    transition: opacity 220ms ease;
+  }
+
+  .bento-card::before {
+    padding: 1px;
+    background: radial-gradient(
+      320px circle at var(--mouse-x) var(--mouse-y),
+      rgba(46, 230, 214, 0.72),
+      transparent 70%
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    z-index: 2;
+  }
+
+  .bento-card::after {
+    background: radial-gradient(
+      360px circle at var(--mouse-x) var(--mouse-y),
+      rgba(46, 230, 214, 0.06),
+      transparent 72%
+    );
+    z-index: 1;
+  }
+}
+
+/* Monochrome-to-brand interactive skill pills */
+.skill-pill {
+  --brand: #2ee6d6;
+}
+
+.skill-pill-icon {
+  color: rgba(138, 153, 166, 0.75);
+  transition:
+    color 200ms ease,
+    filter 200ms ease,
+    opacity 200ms ease;
+}
+
+.skill-pill:hover,
+.skill-pill:focus-visible,
+.skill-pill[data-active='true'] {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--brand) 50%, transparent);
+  background-color: color-mix(in srgb, var(--brand) 10%, transparent);
+  color: #f4f4f0;
+  opacity: 1;
+}
+
+.skill-pill:hover .skill-pill-icon,
+.skill-pill:focus-visible .skill-pill-icon,
+.skill-pill[data-active='true'] .skill-pill-icon {
+  color: var(--brand);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--brand) 55%, transparent));
+}
+
+.skill-pill[data-companion='true'] {
+  border-color: rgba(46, 230, 214, 0.55);
+  background-color: rgba(46, 230, 214, 0.08);
+  box-shadow: 0 0 0 1px rgba(46, 230, 214, 0.35);
+  color: #f4f4f0;
+  opacity: 1;
+}
+
+.skill-pill[data-companion='true'] .skill-pill-icon {
+  color: #2ee6d6;
+}
+
+.skill-pill[data-dimmed='true'] {
+  opacity: 0.6;
+}
+
 @keyframes marquee-scroll {
   0% {
     transform: translateX(0);
@@ -66,5 +157,11 @@
   .animate-marquee,
   .animate-topo {
     animation: none !important;
+  }
+
+  .skill-pill:hover,
+  .skill-pill:focus-visible,
+  .skill-pill[data-active='true'] {
+    transform: none;
   }
 }
