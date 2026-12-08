@@ -57,7 +57,7 @@ export interface AchievementEntry {
   highlights: string[]
 }
 
-export type SkillGroupId = 'languages' | 'frontend' | 'backend' | 'mobile' | 'ai' | 'tools'
+export type SkillGroupId = 'frontend' | 'languages' | 'backend' | 'ai' | 'tools' | 'mobile'
 
 export type SkillId =
   | 'cpp'
@@ -104,9 +104,11 @@ export interface SkillItem {
 
 export interface SkillGroup {
   id: SkillGroupId
+  indexLabel: string
+  colSpanClass: string
   title: string
   summary: string
-  items: string[]
+  items: SkillItem[]
 }
 
 export interface AboutContent {
