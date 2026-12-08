@@ -59,6 +59,49 @@ export interface AchievementEntry {
 
 export type SkillGroupId = 'languages' | 'frontend' | 'backend' | 'mobile' | 'ai' | 'tools'
 
+export type SkillId =
+  | 'cpp'
+  | 'python'
+  | 'javascript'
+  | 'typescript'
+  | 'react'
+  | 'nextjs'
+  | 'vite'
+  | 'tailwindcss'
+  | 'threejs'
+  | 'shadcn'
+  | 'gsap'
+  | 'fastapi'
+  | 'postgresql'
+  | 'sqlite'
+  | 'redis'
+  | 'restful-apis'
+  | 'react-native'
+  | 'expo'
+  | 'nativewind'
+  | 'zustand'
+  | 'gemini'
+  | 'grok'
+  | 'ai-agents'
+  | 'hindsight'
+  | 'edge-vision'
+  | 'git'
+  | 'github'
+  | 'cursor'
+  | 'vercel'
+  | 'render'
+  | 'forge-cli'
+
+export interface SkillItem {
+  id: SkillId
+  name: string
+  iconKey: SkillId
+  brandHex: string
+  usage: string
+  projectSlugs: string[]
+  related: SkillId[]
+}
+
 export interface SkillGroup {
   id: SkillGroupId
   title: string
